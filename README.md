@@ -92,3 +92,37 @@ flowchart LR
     ML --> Backend
     Backend --> Cache[(Local Cache / DB)]
     Backend --> Frontend
+
+
+## Setup and run
+
+Create `backend/.env` and add a **new Geoapify API key**:
+
+```env
+GEOAPIFY_API_KEY=your_new_geoapify_api_key
+```
+
+The key previously present in source code should be considered exposed and rotated in the Geoapify dashboard. Do not commit `.env` or share the key.
+
+### Backend
+
+From the repository root:
+
+```bash
+python -m venv .venv
+# Activate the environment, then:
+pip install -r requirements.txt
+uvicorn backend.main:app --reload
+```
+
+### Frontend
+
+In another terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the Vite URL shown in the terminal. The frontend currently calls the backend at `http://localhost:8000`.
