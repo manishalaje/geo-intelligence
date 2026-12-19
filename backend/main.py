@@ -39,7 +39,3 @@ app.include_router(analytics.router, prefix="/analytics", tags=["Analytics"])
 def startup_event():
     init_db()
 
-
-@app.get("/")
-def root():
-    return {"status": "Geo-Intelligence Backend Running"}
