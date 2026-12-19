@@ -1,8 +1,9 @@
 # backend/routers/route.py
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+import os
 import requests
 
-API_KEY = "c258b9d80fe145b5bfef46cdc4f463d4"
+API_KEY = os.getenv("GEOAPIFY_API_KEY")
 
 router = APIRouter()
 
@@ -19,7 +20,7 @@ def road_route(
     Returns a road-following polyline + distance + time using Geoapify Routing API.
     """
     if not API_KEY:
-        return {"points": [], "distance_m": None, "duration_s": None}
+        raise HTTPException(status_code=503, detail="GEOAPIFY_API_KEY is not configured")
 
     url = "https://api.geoapify.com/v1/routing"
     params = {
