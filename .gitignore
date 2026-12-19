@@ -219,3 +219,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Local runtime cache database
+data/geoint.db
