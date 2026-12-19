@@ -1,8 +1,9 @@
 # backend/services/maps_service.py
+import os
 import requests
 from typing import List, Dict, Any, Optional
 
-API_KEY = "c258b9d80fe145b5bfef46cdc4f463d4"
+API_KEY = os.getenv("GEOAPIFY_API_KEY")
 BASE_URL = "https://api.geoapify.com/v2/places"
 
 # Category presets tuned for India / Bengaluru
