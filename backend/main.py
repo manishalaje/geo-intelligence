@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from .routers import places, geocode, reverse, route, distance, isochrone, recommend, analytics
 from .utils.db import init_db
