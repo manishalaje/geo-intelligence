@@ -1,8 +1,9 @@
 # backend/routers/geocode.py
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+import os
 import requests
 
-API_KEY = "c258b9d80fe145b5bfef46cdc4f463d4"
+API_KEY = os.getenv("GEOAPIFY_API_KEY")
 
 router = APIRouter()
 
@@ -15,6 +16,8 @@ def geocode_search(text: str, limit: int = 5):
     """
     if not text:
         return {"results": []}
+    if not API_KEY:
+        raise HTTPException(status_code=503, detail="GEOAPIFY_API_KEY is not configured")
 
     url = "https://api.geoapify.com/v1/geocode/search"
     params = {
